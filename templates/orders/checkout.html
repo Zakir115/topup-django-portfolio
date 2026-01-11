@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout - TopUp Portfolio{% endblock %}
+
+{% block content %}
+  <div class="mb-3">
+    <a href="{% url 'catalog:product_detail' slug=product.slug %}" class="btn btn-link px-0">&larr; Kembali</a>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-7">
+      <div class="card">
+        <div class="card-body">
+          <h1 class="h5 mb-3">Checkout</h1>
+
+          <div class="mb-3 p-3 border rounded bg-light">
+            <div class="fw-semibold">{{ product.name }}</div>
+            <div class="text-muted">{{ item.name }}</div>
+            <div class="mt-2">Harga: <strong>{{ item.price }}</strong></div>
+          </div>
+
+          <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="mb-2">
+              <label class="form-label">{{ form.target.label }}</label>
+              {{ form.target }}
+              {% if form.target.help_text %}
+                <div class="form-text">{{ form.target.help_text }}</div>
+              {% endif %}
+              {% for error in form.target.errors %}
+                <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="form-check my-3">
+              {{ form.confirm }}
+              <label class="form-check-label">{{ form.confirm.label }}</label>
+              {% for error in form.confirm.errors %}
+                <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <button class="btn btn-primary" type="submit">Buat Pesanan</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card">
+        <div class="card-header">Info</div>
+        <div class="card-body">
+          <p class="mb-0 small text-muted">
+            Ini masih demo. Setelah pesanan dibuat, langkah berikutnya kita tambahkan halaman pembayaran + integrasi payment gateway.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

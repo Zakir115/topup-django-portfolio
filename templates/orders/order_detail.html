@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Detail Pesanan - TopUp Portfolio{% endblock %}
+
+{% block content %}
+  <div class="mb-3">
+    <a href="{% url 'orders:order_list' %}" class="btn btn-link px-0">&larr; Kembali ke Pesanan</a>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <h1 class="h5 mb-3">Detail Pesanan</h1>
+
+      <div class="row g-2">
+        <div class="col-md-4">
+          <div class="text-muted small">Kode</div>
+          <div class="fw-semibold">{{ order.code }}</div>
+        </div>
+        <div class="col-md-4">
+          <div class="text-muted small">Status</div>
+          <div><span class="badge text-bg-secondary">{{ order.status }}</span></div>
+        </div>
+        <div class="col-md-4">
+          <div class="text-muted small">Dibuat</div>
+          <div>{{ order.created_at }}</div>
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="text-muted small">Produk</div>
+          <div class="fw-semibold">{{ order.product_item.product.name }}</div>
+          <div class="text-muted">{{ order.product_item.name }}</div>
+        </div>
+        <div class="col-md-3">
+          <div class="text-muted small">Tujuan</div>
+          <div class="fw-semibold">{{ order.target }}</div>
+        </div>
+        <div class="col-md-3">
+          <div class="text-muted small">Harga</div>
+          <div class="fw-semibold">{{ order.price }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <h2 class="h6 mb-2">Pembayaran</h2>
+
+      <div class="d-flex gap-2 align-items-center">
+        {% if payment %}
+          <a class="btn btn-outline-primary" href="{% url 'payments:payment_detail' payment_id=payment.id %}">
+            Lihat Pembayaran
+          </a>
+          <span class="text-muted small">Payment status: {{ payment.status }}</span>
+        {% else %}
+          <a class="btn btn-primary" href="{% url 'payments:create_payment' order_code=order.code %}">
+            Buat Pembayaran
+          </a>
+          <span class="text-muted small">Belum ada pembayaran.</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <h2 class="h6 mb-2">TopUp</h2>
+
+      {% if topup %}
+        <div class="d-flex gap-2 align-items-center flex-wrap">
+          <a class="btn btn-outline-success" href="{% url 'topups:topup_detail' topup_id=topup.id %}">
+            Lihat TopUp
+          </a>
+          <span class="text-muted small">TopUp status: {{ topup.status }}</span>
+
+          {% if topup.status == "PROCESSING" %}
+            <a class="btn btn-warning" href="{% url 'topups:mock_provider' topup_id=topup.id %}">
+              Simulasi Provider (Success/Failed)
+            </a>
+          {% endif %}
+        </div>
+      {% else %}
+        <div class="alert alert-info mb-0">
+          TopUp belum diproses. (Akan otomatis dibuat setelah pembayaran sukses.)
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

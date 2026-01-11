@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Mock Gateway - TopUp Portfolio{% endblock %}
+
+{% block content %}
+  <div class="mb-3">
+    <a href="{% url 'payments:payment_detail' payment_id=payment.id %}" class="btn btn-link px-0">&larr; Kembali</a>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <h1 class="h5 mb-2">Mock Payment Gateway</h1>
+      <p class="text-muted small">
+        Halaman ini mensimulasikan gateway pembayaran. Klik "Bayar Sekarang" untuk mengubah status menjadi PAID.
+      </p>
+
+      <div class="p-3 border rounded bg-light mb-3">
+        <div class="fw-semibold">{{ payment.order.product_item.product.name }} — {{ payment.order.product_item.name }}</div>
+        <div class="text-muted">Reference: {{ payment.reference }}</div>
+        <div>Total: <strong>{{ payment.amount }}</strong></div>
+      </div>
+
+      {% if payment.status == "PAID" %}
+        <div class="alert alert-success mb-0">Sudah dibayar.</div>
+      {% else %}
+        <form method="post">
+          {% csrf_token %}
+          <button class="btn btn-success" type="submit">Bayar Sekarang (Simulasi)</button>
+        </form>
+      {% endif %}
+
+      <hr>
+      <div class="small text-muted">
+        Endpoint webhook demo tersedia di: <code>/payments/mock/webhook/</code> (POST JSON + header X-Signature).
+      </div>
+    </div>
+  </div>
+{% endblock %}

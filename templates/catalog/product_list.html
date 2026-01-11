@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Produk - TopUp Portfolio{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">Produk</h1>
+    <a class="btn btn-outline-secondary btn-sm" href="/admin/" target="_blank">Admin</a>
+  </div>
+
+  {% if products %}
+    <div class="row g-3">
+      {% for p in products %}
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">{{ p.name }}</h5>
+              {% if p.description %}
+                <p class="card-text text-muted">{{ p.description|truncatechars:90 }}</p>
+              {% else %}
+                <p class="card-text text-muted">Top up {{ p.name }}.</p>
+              {% endif %}
+              <a class="btn btn-primary" href="{% url 'catalog:product_detail' slug=p.slug %}">Lihat</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-info">
+      Belum ada produk. Tambahkan lewat <a href="/admin/" target="_blank">Admin</a>.
+    </div>
+  {% endif %}
+{% endblock %}

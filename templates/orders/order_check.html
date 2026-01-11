@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Cek Pesanan - TopUp Portfolio{% endblock %}
+
+{% block content %}
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="card">
+        <div class="card-body">
+          <h1 class="h5 mb-2">Cek Pesanan</h1>
+          <p class="text-muted small">
+            Masukkan kode pesanan dan email yang dipakai saat membuat order.
+          </p>
+
+          <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label class="form-label">{{ form.code.label }}</label>
+              {{ form.code }}
+              {% for error in form.code.errors %}
+                <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">{{ form.email.label }}</label>
+              {{ form.email }}
+              {% for error in form.email.errors %}
+                <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <button class="btn btn-primary" type="submit">Cek</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="h6 mb-2">Hasil</h2>
+
+          {% if order %}
+            <div class="mb-2">
+              <div class="text-muted small">Kode</div>
+              <div class="fw-semibold">{{ order.code }}</div>
+            </div>
+
+            <div class="mb-2">
+              <div class="text-muted small">Produk</div>
+              <div class="fw-semibold">{{ order.product_item.product.name }}</div>
+              <div class="text-muted">{{ order.product_item.name }}</div>
+            </div>
+
+            <div class="mb-2">
+              <div class="text-muted small">Tujuan</div>
+              <div class="fw-semibold">{{ order.target }}</div>
+            </div>
+
+            <div class="mb-2">
+              <div class="text-muted small">Status Order</div>
+              <div><span class="badge text-bg-secondary">{{ order.status }}</span></div>
+            </div>
+
+            <hr>
+
+            <div class="mb-2">
+              <div class="text-muted small">Status Payment</div>
+              {% if payment %}
+                <div><span class="badge text-bg-secondary">{{ payment.status }}</span></div>
+              {% else %}
+                <div class="text-muted">Belum ada pembayaran</div>
+              {% endif %}
+            </div>
+
+            <div class="mb-0">
+              <div class="text-muted small">Status TopUp</div>
+              {% if topup %}
+                <div><span class="badge text-bg-secondary">{{ topup.status }}</span></div>
+              {% else %}
+                <div class="text-muted">Belum diproses</div>
+              {% endif %}
+            </div>
+          {% else %}
+            <div class="text-muted small mb-0">
+              Belum ada hasil. Silakan lakukan pengecekan.
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
